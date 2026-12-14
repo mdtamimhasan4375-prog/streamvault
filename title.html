@@ -1,0 +1,52 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Title details — StreamVault</title><meta name="description" content="Watch on StreamVault in up to 4K Dolby Vision, with Bangla, English and Hindi audio and subtitles.">
+<link rel="stylesheet" href="style.css"></head><body><div class="topbar"><div class="wrap"><span>🎬 <b>7 days free</b> on every plan · Cancel anytime</span><span>Code <b>STREAM20</b> for 20% off your first 3 months</span></div></div>
+<header class="site"><div class="wrap head-row">
+<button class="icon-btn" id="menu-btn" aria-label="Menu">☰</button>
+<a class="logo" href="index.html">Stream<span>Vault</span><small>Films · Series · Originals</small></a>
+<div class="searchbox"><input id="header-search" type="text" placeholder="Titles, genres, people…"><button onclick="const v=document.getElementById('header-search').value.trim();if(v)location.href='browse.html?q='+encodeURIComponent(v)">Search</button></div>
+<nav class="main" id="main-nav"><a href="index.html" class="">Home</a><a href="browse.html" class="active">Browse</a><a href="browse.html?type=Series" class="">Series</a><a href="browse.html?type=Movie" class="">Movies</a><a href="plans.html" class="">Plans</a><a href="about.html" class="">About</a></nav>
+<div class="head-actions"><button class="icon-btn" id="theme-btn" aria-label="Toggle theme">☀</button>
+<a id="account-link" href="login.html" style="font-weight:750">Sign in</a></div></div></header><main class="wrap"><div id="title-root"></div></main><footer><div class="wrap foot-grid">
+<div><a class="logo" href="index.html">Stream<span>Vault</span></a><p>StreamVault Originals, films, series and documentaries in Bangla, English and Hindi — in up to 4K Dolby Vision, on every screen you own.</p><p>📞 16247 · ✉️ support@streamvault.example<br>Level 8, Gulshan Avenue, Dhaka 1212</p></div>
+<div><h4>Watch</h4><a href="browse.html">Browse everything</a><a href="browse.html?type=Series">Series</a><a href="browse.html?type=Movie">Movies</a><a href="browse.html?genre=Documentary">Documentaries</a><a href="browse.html?genre=Kids%20%26%20Family">Kids &amp; Family</a></div>
+<div><h4>Plans &amp; account</h4><a href="plans.html">Plans &amp; pricing</a><a href="profiles.html">Profiles</a><a href="dashboard.html">My account</a><a href="signup.html">Start free trial</a><a href="login.html">Sign in</a></div>
+<div><h4>Company</h4><a href="about.html">About StreamVault</a><a href="contact.html">Contact us</a><a href="faq.html">Help &amp; FAQ</a><a href="faq.html#cancel">Cancellation</a><a href="contact.html#press">Press</a></div>
+</div><div class="wrap foot-base"><span>© <span id="year"></span> StreamVault Ltd. All titles are StreamVault Originals or licensed for streaming.</span><span>Privacy · Terms · Cookies · Accessibility</span></div></footer>
+<script src="data.js"></script><script src="app.js"></script><script>const t=byId(new URLSearchParams(location.search).get("id"))||TITLES[0];
+document.title=t.title+" — StreamVault";
+const p=progress[t.id],myRating=ratings[t.id]||0;
+const more=TITLES.filter(x=>x.id!==t.id&&(x.genre===t.genre||x.type===t.type)).slice(0,8);
+$("#title-root").innerHTML=`
+<div class="detail-hero"><img src="images/${t.img}" alt="${t.title}"><div class="shade" style="position:absolute;inset:0;background:linear-gradient(90deg,rgba(5,10,20,.92) 8%,rgba(5,10,20,.5) 52%,transparent 80%),linear-gradient(0deg,rgba(5,10,20,.88),transparent 55%)"></div>
+<div class="inner"><span class="kicker">${t.type==="Documentary"?"StreamVault Documentary":"StreamVault Original "+t.type}</span>
+<h1 style="font-size:clamp(2.2rem,5vw,3.6rem);margin:8px 0;line-height:1.05">${t.title}</h1>
+<div class="meta-line"><span class="match">${t.match}% Match</span><span>★ ${t.rating}</span><span>${t.year}</span><span class="age">${t.age}</span><span>${t.dur}</span><span class="qual">${t.quality}</span></div>
+<p style="color:#d7e3f4;max-width:56ch">${t.synopsis}</p>
+<div class="hero-actions"><button class="btn play" onclick="playTitle('${t.id}'${p&&p.ep?","+p.ep:""})">▶ ${p?"Resume":"Play"}${p&&p.ep?" S1:E"+p.ep:""}</button>
+<button class="btn ghost" data-list-btn="${t.id}" onclick="toggleList('${t.id}',this)">${mylist.includes(t.id)?"✓ My List":"+ My List"}</button>
+<button class="btn ghost" data-dl-btn="${t.id}" onclick="toggleDownload('${t.id}',this)">${downloads.includes(t.id)?"✓ Downloaded":"⬇ Download"}</button></div>
+${p?`<div class="progress" style="max-width:420px"><i style="width:${p.pct}%"></i></div><div class="left-note" style="color:#cbd5e1">${p.left} left${p.ep?" in episode "+p.ep:""}</div>`:""}
+</div></div>
+<div class="two-col"><div>
+${t.eps.length?`<div class="panel"><h3>Episodes · Season 1</h3>${t.eps.map((e,i)=>`
+<div class="ep"><div class="num">${i+1}</div><a href="watch.html?id=${t.id}&ep=${i+1}" onclick="return playTitle('${t.id}',${i+1}),false"><img src="images/${t.img}" alt="Episode ${i+1}: ${e}"></a>
+<div><h4>${e}</h4><p>${["The story begins — and nothing is quite what it seems.","Old loyalties are tested as the stakes quietly double.","A discovery changes everything the characters thought they knew.","The past returns at the worst possible moment.","Alliances shift in the season's most talked-about hour.","A finale that leaves every door open — and one firmly closed."][i%6]}</p></div>
+<div class="dur">${t.mins-3+i}m</div><button class="btn small" onclick="playTitle('${t.id}',${i+1})">▶</button></div>`).join("")}</div>`:""}
+<div class="panel"><h3>Rate this ${t.type.toLowerCase()}</h3>
+<p class="sub">Your rating shapes your recommendations across every profile device.</p>
+<div class="stars" id="rate-stars">${[1,2,3,4,5].map(n=>`<button class="${n<=myRating?"on":""}" data-n="${n}" aria-label="Rate ${n} stars">★</button>`).join("")}</div>
+<p class="left-note" id="rate-note">${myRating?"You rated this "+myRating+" of 5 stars.":"Tap a star to rate."}</p></div>
+</div>
+<aside><div class="panel"><h3>Details</h3>
+<p><b>Cast:</b> <span style="color:var(--muted)">${t.cast.join(", ")}</span></p>
+<p><b>Director:</b> <span style="color:var(--muted)">${t.director}</span></p>
+<p><b>Genre:</b> <span style="color:var(--muted)"><a href="browse.html?genre=${encodeURIComponent(t.genre)}" style="color:var(--accent)">${t.genre}</a></span></p>
+<p><b>Audio &amp; subtitles:</b> <span style="color:var(--muted)">${t.lang}</span></p>
+<p><b>Quality:</b> <span style="color:var(--muted)">${t.quality} · Dolby Atmos on Premium</span></p>
+<p><b>Maturity:</b> <span style="color:var(--muted)">${t.age} — recommended for ages ${t.age==="G"?"all":t.age.replace("+"," and up")}</span></p></div>
+<div class="panel"><h3>Watch on</h3><p style="color:var(--muted)">📺 Smart TV · 📱 Phone &amp; tablet · 💻 Computer · 🎮 Consoles<br><br>Download in ${t.quality} to watch offline without mobile data.</p>
+<a class="btn outline small" href="plans.html">Compare plans</a></div></aside></div>
+<section><div class="sec-head"><div><h2>More like this</h2></div></div><div class="rail" id="more-rail"></div></section>`;
+railHTML($("#more-rail"),more);
+$$("#rate-stars button").forEach(b=>b.onclick=()=>{if(!requireAuth())return;ratings[t.id]=+b.dataset.n;store.set("ratings",ratings);$$("#rate-stars button").forEach(x=>x.classList.toggle("on",+x.dataset.n<=ratings[t.id]));$("#rate-note").textContent="You rated this "+ratings[t.id]+" of 5 stars. Thanks — we'll find you more like it.";toast("Rated "+t.title+" "+ratings[t.id]+"★")});</script></body></html>

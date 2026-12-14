@@ -1,0 +1,26 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Help & FAQ — StreamVault</title><meta name="description" content="StreamVault help centre — plans, profiles, downloads, payment and cancellation answers.">
+<link rel="stylesheet" href="style.css"></head><body><div class="topbar"><div class="wrap"><span>🎬 <b>7 days free</b> on every plan · Cancel anytime</span><span>Code <b>STREAM20</b> for 20% off your first 3 months</span></div></div>
+<header class="site"><div class="wrap head-row">
+<button class="icon-btn" id="menu-btn" aria-label="Menu">☰</button>
+<a class="logo" href="index.html">Stream<span>Vault</span><small>Films · Series · Originals</small></a>
+<div class="searchbox"><input id="header-search" type="text" placeholder="Titles, genres, people…"><button onclick="const v=document.getElementById('header-search').value.trim();if(v)location.href='browse.html?q='+encodeURIComponent(v)">Search</button></div>
+<nav class="main" id="main-nav"><a href="index.html" class="">Home</a><a href="browse.html" class="">Browse</a><a href="browse.html?type=Series" class="">Series</a><a href="browse.html?type=Movie" class="">Movies</a><a href="plans.html" class="">Plans</a><a href="about.html" class="">About</a></nav>
+<div class="head-actions"><button class="icon-btn" id="theme-btn" aria-label="Toggle theme">☀</button>
+<a id="account-link" href="login.html" style="font-weight:750">Sign in</a></div></div></header><main class="wrap"><section>
+<div class="sec-head"><div><h2>Help &amp; FAQ</h2><p class="sub">Everything about plans, profiles, downloads and watching anywhere.</p></div></div>
+<div class="filters"><label style="flex:1">Search help<input type="text" id="faq-q" placeholder="Try “cancel”, “download”, “profiles”…"></label></div>
+<div id="faq-list"></div>
+<div class="empty" id="faq-empty" style="display:none"><div class="big">🔍</div><h3>No answers match that search</h3><p>Try another word, or ask our team directly.</p><a class="btn" href="contact.html">Contact support</a></div>
+<div class="promo-strip" id="cancel"><div><h2>Still need a hand?</h2><p>Call 16247 (8am–midnight) or message us — average first reply under 4 hours.</p></div><a class="btn play" href="contact.html">Contact support</a></div>
+</section></main><footer><div class="wrap foot-grid">
+<div><a class="logo" href="index.html">Stream<span>Vault</span></a><p>StreamVault Originals, films, series and documentaries in Bangla, English and Hindi — in up to 4K Dolby Vision, on every screen you own.</p><p>📞 16247 · ✉️ support@streamvault.example<br>Level 8, Gulshan Avenue, Dhaka 1212</p></div>
+<div><h4>Watch</h4><a href="browse.html">Browse everything</a><a href="browse.html?type=Series">Series</a><a href="browse.html?type=Movie">Movies</a><a href="browse.html?genre=Documentary">Documentaries</a><a href="browse.html?genre=Kids%20%26%20Family">Kids &amp; Family</a></div>
+<div><h4>Plans &amp; account</h4><a href="plans.html">Plans &amp; pricing</a><a href="profiles.html">Profiles</a><a href="dashboard.html">My account</a><a href="signup.html">Start free trial</a><a href="login.html">Sign in</a></div>
+<div><h4>Company</h4><a href="about.html">About StreamVault</a><a href="contact.html">Contact us</a><a href="faq.html">Help &amp; FAQ</a><a href="faq.html#cancel">Cancellation</a><a href="contact.html#press">Press</a></div>
+</div><div class="wrap foot-base"><span>© <span id="year"></span> StreamVault Ltd. All titles are StreamVault Originals or licensed for streaming.</span><span>Privacy · Terms · Cookies · Accessibility</span></div></footer>
+<script src="data.js"></script><script src="app.js"></script><script>function renderFaqs(){const q=$("#faq-q").value.trim().toLowerCase();
+ const list=FAQS.filter(f=>!q||(f[0]+" "+f[1]).toLowerCase().includes(q));
+ $("#faq-list").innerHTML=list.map(f=>`<div class="faq-item ${q?"open":""}"><button class="faq-q" onclick="this.parentElement.classList.toggle('open')">${f[0]}<span>+</span></button><div class="faq-a">${f[1]}</div></div>`).join("");
+ $("#faq-empty").style.display=list.length?"none":"block"}
+$("#faq-q").addEventListener("input",renderFaqs);renderFaqs();</script></body></html>

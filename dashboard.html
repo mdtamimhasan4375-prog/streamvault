@@ -1,0 +1,78 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>My account — StreamVault</title><meta name="description" content="Your StreamVault account — membership, profiles, My List, downloads, Continue Watching and playback settings.">
+<link rel="stylesheet" href="style.css"></head><body><div class="topbar"><div class="wrap"><span>🎬 <b>7 days free</b> on every plan · Cancel anytime</span><span>Code <b>STREAM20</b> for 20% off your first 3 months</span></div></div>
+<header class="site"><div class="wrap head-row">
+<button class="icon-btn" id="menu-btn" aria-label="Menu">☰</button>
+<a class="logo" href="index.html">Stream<span>Vault</span><small>Films · Series · Originals</small></a>
+<div class="searchbox"><input id="header-search" type="text" placeholder="Titles, genres, people…"><button onclick="const v=document.getElementById('header-search').value.trim();if(v)location.href='browse.html?q='+encodeURIComponent(v)">Search</button></div>
+<nav class="main" id="main-nav"><a href="index.html" class="">Home</a><a href="browse.html" class="">Browse</a><a href="browse.html?type=Series" class="">Series</a><a href="browse.html?type=Movie" class="">Movies</a><a href="plans.html" class="">Plans</a><a href="about.html" class="">About</a></nav>
+<div class="head-actions"><button class="icon-btn" id="theme-btn" aria-label="Toggle theme">☀</button>
+<a id="account-link" href="login.html" style="font-weight:750">Sign in</a></div></div></header><main class="wrap"><section><div id="dash-root"></div></section></main><footer><div class="wrap foot-grid">
+<div><a class="logo" href="index.html">Stream<span>Vault</span></a><p>StreamVault Originals, films, series and documentaries in Bangla, English and Hindi — in up to 4K Dolby Vision, on every screen you own.</p><p>📞 16247 · ✉️ support@streamvault.example<br>Level 8, Gulshan Avenue, Dhaka 1212</p></div>
+<div><h4>Watch</h4><a href="browse.html">Browse everything</a><a href="browse.html?type=Series">Series</a><a href="browse.html?type=Movie">Movies</a><a href="browse.html?genre=Documentary">Documentaries</a><a href="browse.html?genre=Kids%20%26%20Family">Kids &amp; Family</a></div>
+<div><h4>Plans &amp; account</h4><a href="plans.html">Plans &amp; pricing</a><a href="profiles.html">Profiles</a><a href="dashboard.html">My account</a><a href="signup.html">Start free trial</a><a href="login.html">Sign in</a></div>
+<div><h4>Company</h4><a href="about.html">About StreamVault</a><a href="contact.html">Contact us</a><a href="faq.html">Help &amp; FAQ</a><a href="faq.html#cancel">Cancellation</a><a href="contact.html#press">Press</a></div>
+</div><div class="wrap foot-base"><span>© <span id="year"></span> StreamVault Ltd. All titles are StreamVault Originals or licensed for streaming.</span><span>Privacy · Terms · Cookies · Accessibility</span></div></footer>
+<script src="data.js"></script><script src="app.js"></script><script>const u=currentUser();
+if(!u){toast("Sign in to view your account",false);setTimeout(()=>location.href="login.html?next=dashboard.html",700)}
+else{
+ensureProfiles(u);
+const sub=subscription(),plan=sub?planById(sub.plan):null,p=activeProfile();
+const settings=store.get("settings",{autoplay:true,previews:true,emailNews:true,dataSaver:false});
+const cont=Object.keys(progress).map(byId).filter(Boolean);
+const rated=Object.entries(ratings).map(([id,n])=>({t:byId(id),n})).filter(x=>x.t);
+$("#dash-root").innerHTML=`
+<div class="sec-head"><div><h2>Account</h2><p class="sub">${u.name} · ${u.email} · Watching as <b>${p?p.name:"—"}</b></p></div>
+<div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn outline small" href="profiles.html">Switch profile</a>
+<button class="btn outline small" onclick="signOut()">Sign out</button></div></div>
+<div class="dash-grid">
+<div class="stat"><b>${plan?plan.name:"No plan"}</b><span>${plan?"Renews "+sub.renews+" · via "+sub.method:"Start 7 free days anytime"}</span></div>
+<div class="stat"><b>${mylist.length}</b><span>titles in My List</span></div>
+<div class="stat"><b>${downloads.length}</b><span>downloads on this device</span></div>
+<div class="stat"><b>${profiles().length} / 5</b><span>profiles on this account</span></div>
+</div>
+<div class="two-col" style="margin-top:20px"><div>
+<div class="panel"><h3>Continue watching</h3><div id="dash-continue"></div></div>
+<div class="panel"><h3>My List</h3><div id="dash-mylist"></div></div>
+<div class="panel"><h3>Downloads</h3><div id="dash-downloads"></div></div>
+<div class="panel"><h3>Your ratings</h3><div id="dash-ratings"></div></div>
+</div><aside>
+<div class="panel"><h3>Membership</h3>
+${plan?`<p><b>${plan.name} · ${money(plan.price)}/month</b></p>
+<p class="sub">${plan.quality} · ${plan.screens} screens · ${plan.devices}</p>
+<p class="sub">Member since ${sub.started}${sub.trialEnds?" · Free trial until "+sub.trialEnds:""}<br>Next billing date: ${sub.renews} via ${sub.method}${sub.promo?" · "+sub.promo+" applied":""}</p>
+<a class="btn outline small" href="plans.html">Change plan</a>
+<button class="btn danger small" id="btn-cancel" style="margin-left:8px">Cancel membership</button>`
+:`<p class="sub">You're browsing without a plan. Start 7 free days to watch everything in up to 4K Dolby Vision.</p>
+<a class="btn small" href="plans.html">See plans</a>`}
+</div>
+<div class="panel"><h3>Profiles</h3>
+${profiles().map(x=>`<div class="list-row"><div class="avatar" style="width:44px;height:44px;border-radius:12px;background:${x.color};display:grid;place-items:center;color:#fff;font-weight:900;font-size:1.1rem">${x.kids?"🧒":x.name.slice(0,1).toUpperCase()}</div>
+<div><h4>${x.name} ${x.kids?'<span class="kids-badge">KIDS</span>':""}</h4><p>${x.id===(p&&p.id)?"Watching now":""}</p></div>
+<button class="btn outline small" style="margin-left:auto" onclick="store.set('activeProfile','${x.id}');toast('Watching as ${x.name}');setTimeout(()=>location.reload(),600)">Use</button></div>`).join("")}
+<a href="profiles.html" style="color:var(--accent);font-weight:750">Manage profiles →</a></div>
+<div class="panel"><h3>Playback &amp; notifications</h3>
+${[["autoplay","Autoplay next episode","Start the next episode automatically"],["previews","Autoplay previews","Play trailers while browsing"],["dataSaver","Data saver","Lower quality on mobile data"],["emailNews","New-release emails","A weekly note on what's new"]].map(s=>`
+<div class="toggle-row"><div><b>${s[1]}</b><p class="sub" style="margin:0">${s[2]}</p></div>
+<label class="switch"><input type="checkbox" data-setting="${s[0]}" ${settings[s[0]]?"checked":""}><i></i></label></div>`).join("")}
+</div>
+<div class="panel"><h3>Devices</h3>
+<div class="list-row"><div><h4>📱 This browser</h4><p>Watching now · Dhaka, Bangladesh</p></div></div>
+<div class="list-row"><div><h4>📺 Living-room TV</h4><p>Last watched yesterday · 4K Dolby Vision</p></div><button class="btn outline small" style="margin-left:auto" onclick="toast('Signed out of Living-room TV')">Sign out</button></div>
+<div class="list-row"><div><h4>💻 Laptop</h4><p>Last watched 3 days ago</p></div><button class="btn outline small" style="margin-left:auto" onclick="toast('Signed out of Laptop')">Sign out</button></div>
+</div>
+</aside></div>`;
+const rowHTML=(t,extra,btn)=>`<div class="list-row"><img src="images/${t.img}" alt="${t.title}"><div><h4><a href="title.html?id=${t.id}">${t.title}</a></h4><p>${extra}</p></div><div style="margin-left:auto;display:flex;gap:8px">${btn}</div></div>`;
+function renderLists(){
+ $("#dash-continue").innerHTML=cont.length?cont.map(t=>{const pr=progress[t.id];return rowHTML(t,(pr.ep?"S1:E"+pr.ep+" · ":"")+pr.left+" left · "+pr.pct+"% watched",`<button class="btn small" onclick="playTitle('${t.id}'${pr.ep?","+pr.ep:""})">▶ Resume</button><button class="btn outline small" onclick="removeProgress('${t.id}')">Remove</button>`)}).join(""):'<p class="sub">Nothing in progress. <a href="browse.html" style="color:var(--accent);font-weight:750">Find something to watch →</a></p>';
+ $("#dash-mylist").innerHTML=mylist.length?mylist.map(byId).filter(Boolean).map(t=>rowHTML(t,t.genre+" · "+t.year+" · ★ "+t.rating,`<button class="btn small" onclick="playTitle('${t.id}')">▶ Play</button><button class="btn outline small" onclick="toggleList('${t.id}')">Remove</button>`)).join(""):'<p class="sub">Your list is empty. Tap + My List on any title to save it here.</p>';
+ $("#dash-downloads").innerHTML=downloads.length?downloads.map(byId).filter(Boolean).map(t=>rowHTML(t,t.quality+" · expires in 29 days",`<button class="btn small" onclick="playTitle('${t.id}')">▶ Play</button><button class="btn outline small" onclick="toggleDownload('${t.id}')">Delete</button>`)).join(""):'<p class="sub">No downloads yet. Download titles to watch offline without mobile data.</p>';
+ $("#dash-ratings").innerHTML=rated.length?rated.map(x=>rowHTML(x.t,"★".repeat(x.n)+"☆".repeat(5-x.n)+" · your rating",`<a class="btn outline small" href="title.html?id=${x.t.id}">Change</a>`)).join(""):'<p class="sub">Rate titles and we will tune your recommendations.</p>';
+}
+window.onListChange=renderLists;
+window.removeProgress=id=>{delete progress[id];store.set("progress",progress);location.reload()};
+renderLists();
+$$("[data-setting]").forEach(sw=>sw.onchange=()=>{settings[sw.dataset.setting]=sw.checked;store.set("settings",settings);toast("Setting saved")});
+const cancelBtn=$("#btn-cancel");
+if(cancelBtn)cancelBtn.onclick=()=>{if(confirm("Cancel your StreamVault membership? You keep watching until "+sub.renews+", and your profiles stay saved for 10 months.")){store.set("subscription",null);toast("Membership cancelled — you can watch until "+sub.renews);setTimeout(()=>location.reload(),1100)}};
+}</script></body></html>

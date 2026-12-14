@@ -1,0 +1,43 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Reset your password — StreamVault</title><meta name="description" content="Reset your StreamVault password with a code sent to your email.">
+<link rel="stylesheet" href="style.css"></head><body><div class="topbar"><div class="wrap"><span>🎬 <b>7 days free</b> on every plan · Cancel anytime</span><span>Code <b>STREAM20</b> for 20% off your first 3 months</span></div></div>
+<header class="site"><div class="wrap head-row">
+<button class="icon-btn" id="menu-btn" aria-label="Menu">☰</button>
+<a class="logo" href="index.html">Stream<span>Vault</span><small>Films · Series · Originals</small></a>
+<div class="searchbox"><input id="header-search" type="text" placeholder="Titles, genres, people…"><button onclick="const v=document.getElementById('header-search').value.trim();if(v)location.href='browse.html?q='+encodeURIComponent(v)">Search</button></div>
+<nav class="main" id="main-nav"><a href="index.html" class="">Home</a><a href="browse.html" class="">Browse</a><a href="browse.html?type=Series" class="">Series</a><a href="browse.html?type=Movie" class="">Movies</a><a href="plans.html" class="">Plans</a><a href="about.html" class="">About</a></nav>
+<div class="head-actions"><button class="icon-btn" id="theme-btn" aria-label="Toggle theme">☀</button>
+<a id="account-link" href="login.html" style="font-weight:750">Sign in</a></div></div></header><main class="wrap"><div class="auth-wrap"><div class="auth-card"><h1>Forgot your password?</h1><p class="form-note">Enter your account email and we'll send a 6-digit reset code.</p>
+<form id="forgot-form" novalidate>
+<div class="field" id="f-email"><label>Email</label><input type="email" id="in-email" placeholder="you@example.com"><div class="err">Enter a valid email address.</div></div>
+<button class="btn" type="submit">Send reset code</button></form>
+<div id="reset-step" style="display:none;margin-top:20px">
+<p class="form-note" id="code-note"></p>
+<div class="field" id="f-code"><label>6-digit code</label><input type="text" id="in-code" inputmode="numeric" maxlength="6" placeholder="123456"><div class="err">That code doesn't match. Check and try again.</div></div>
+<div class="field" id="f-newpw"><label>New password</label><input type="password" id="in-newpw" placeholder="At least 6 characters"><div class="err">Use at least 6 characters.</div></div>
+<button class="btn" id="btn-reset" style="width:100%;justify-content:center">Set new password</button></div>
+<p class="form-note" style="margin-top:16px"><a href="login.html" style="color:var(--accent);font-weight:750">← Back to sign in</a></p></div></div></main><footer><div class="wrap foot-grid">
+<div><a class="logo" href="index.html">Stream<span>Vault</span></a><p>StreamVault Originals, films, series and documentaries in Bangla, English and Hindi — in up to 4K Dolby Vision, on every screen you own.</p><p>📞 16247 · ✉️ support@streamvault.example<br>Level 8, Gulshan Avenue, Dhaka 1212</p></div>
+<div><h4>Watch</h4><a href="browse.html">Browse everything</a><a href="browse.html?type=Series">Series</a><a href="browse.html?type=Movie">Movies</a><a href="browse.html?genre=Documentary">Documentaries</a><a href="browse.html?genre=Kids%20%26%20Family">Kids &amp; Family</a></div>
+<div><h4>Plans &amp; account</h4><a href="plans.html">Plans &amp; pricing</a><a href="profiles.html">Profiles</a><a href="dashboard.html">My account</a><a href="signup.html">Start free trial</a><a href="login.html">Sign in</a></div>
+<div><h4>Company</h4><a href="about.html">About StreamVault</a><a href="contact.html">Contact us</a><a href="faq.html">Help &amp; FAQ</a><a href="faq.html#cancel">Cancellation</a><a href="contact.html#press">Press</a></div>
+</div><div class="wrap foot-base"><span>© <span id="year"></span> StreamVault Ltd. All titles are StreamVault Originals or licensed for streaming.</span><span>Privacy · Terms · Cookies · Accessibility</span></div></footer>
+<script src="data.js"></script><script src="app.js"></script><script>let resetCode=null,resetEmail=null;
+$("#forgot-form").addEventListener("submit",e=>{e.preventDefault();
+ const email=$("#in-email").value.trim().toLowerCase();
+ if(!validEmail(email)){fieldError("email","Enter a valid email address.");return}
+ fieldError("email","");
+ const users=store.get("users",{});
+ if(!users[email]){fieldError("email","No account found for this email.");return}
+ resetEmail=email;resetCode=String(Math.floor(100000+Math.random()*900000));
+ $("#reset-step").style.display="block";
+ $("#code-note").innerHTML="We sent a code to <b>"+email+"</b>. For this on-device account, your code is <b style='font-size:1.15rem;letter-spacing:.15em'>"+resetCode+"</b> — enter it below within 15 minutes.";
+ toast("Reset code sent to "+email)});
+$("#btn-reset").onclick=()=>{let ok=true;
+ if($("#in-code").value.trim()!==resetCode){fieldError("code","That code doesn't match. Check and try again.");ok=false}else fieldError("code","");
+ const pw=$("#in-newpw").value;
+ if(pw.length<6){fieldError("newpw","Use at least 6 characters.");ok=false}else fieldError("newpw","");
+ if(!ok)return;
+ const users=store.get("users",{});users[resetEmail].pw=hash(resetEmail+":"+pw);store.set("users",users);
+ toast("Password updated — sign in with your new password");
+ setTimeout(()=>location.href="login.html",1000)};</script></body></html>

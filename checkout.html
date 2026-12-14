@@ -1,0 +1,73 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Start your free trial — StreamVault</title><meta name="description" content="Start 7 free days of StreamVault. Pay with bKash, Nagad, Rocket or card. Cancel anytime.">
+<link rel="stylesheet" href="style.css"></head><body><div class="topbar"><div class="wrap"><span>🎬 <b>7 days free</b> on every plan · Cancel anytime</span><span>Code <b>STREAM20</b> for 20% off your first 3 months</span></div></div>
+<header class="site"><div class="wrap head-row">
+<button class="icon-btn" id="menu-btn" aria-label="Menu">☰</button>
+<a class="logo" href="index.html">Stream<span>Vault</span><small>Films · Series · Originals</small></a>
+<div class="searchbox"><input id="header-search" type="text" placeholder="Titles, genres, people…"><button onclick="const v=document.getElementById('header-search').value.trim();if(v)location.href='browse.html?q='+encodeURIComponent(v)">Search</button></div>
+<nav class="main" id="main-nav"><a href="index.html" class="">Home</a><a href="browse.html" class="">Browse</a><a href="browse.html?type=Series" class="">Series</a><a href="browse.html?type=Movie" class="">Movies</a><a href="plans.html" class="active">Plans</a><a href="about.html" class="">About</a></nav>
+<div class="head-actions"><button class="icon-btn" id="theme-btn" aria-label="Toggle theme">☀</button>
+<a id="account-link" href="login.html" style="font-weight:750">Sign in</a></div></div></header><main class="wrap"><section><div class="sec-head"><div><h2>Start your 7 free days</h2><p class="sub">No charge today. We remind you two days before your trial ends.</p></div></div>
+<div class="two-col"><div class="panel"><h3>Payment method</h3>
+<div class="chips" id="pay-chips">
+<button class="chip on" data-pay="bKash">bKash</button><button class="chip" data-pay="Nagad">Nagad</button><button class="chip" data-pay="Card">Debit / Credit card</button><button class="chip" data-pay="Rocket">Rocket</button></div>
+<div id="pay-mobile">
+<div class="field" id="f-phone"><label id="phone-label">bKash number</label><input type="tel" id="in-phone" placeholder="01XXXXXXXXX"><div class="err">Enter a valid 11-digit mobile number starting with 01.</div></div>
+<p class="form-note">You'll approve the first payment in your <span class="pay-name">bKash</span> app after the free trial — nothing is charged today.</p></div>
+<div id="pay-card" style="display:none">
+<div class="field" id="f-cardname"><label>Name on card</label><input type="text" id="in-cardname" placeholder="As printed on the card"><div class="err">Enter the name on the card.</div></div>
+<div class="field" id="f-cardnum"><label>Card number</label><input type="text" id="in-cardnum" inputmode="numeric" placeholder="1234 5678 9012 3456" maxlength="19"><div class="err">Enter a valid 16-digit card number.</div></div>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:14px">
+<div class="field" id="f-expiry"><label>Expiry (MM/YY)</label><input type="text" id="in-expiry" placeholder="08/28" maxlength="5"><div class="err">Enter a future expiry date.</div></div>
+<div class="field" id="f-cvv"><label>CVV</label><input type="password" id="in-cvv" inputmode="numeric" placeholder="123" maxlength="4"><div class="err">Enter the 3-digit CVV.</div></div></div></div>
+<div class="field" id="f-promo"><label>Promo code (optional)</label>
+<div style="display:flex;gap:10px"><input type="text" id="in-promo" placeholder="STREAM20" style="flex:1;text-transform:uppercase"><button class="btn outline" id="btn-promo" type="button">Apply</button></div>
+<div class="err">That code isn't valid. Try STREAM20.</div><p class="left-note" id="promo-note"></p></div>
+<label style="display:flex;gap:10px;align-items:flex-start;color:var(--muted);font-size:.93rem"><input type="checkbox" id="in-agree" style="margin-top:4px"> I agree to the Terms of Use and understand my plan renews monthly until I cancel. I can cancel anytime from my account dashboard.</label>
+<button class="btn" id="btn-pay" style="width:100%;justify-content:center;margin-top:18px">Start 7 free days</button>
+<p class="form-note" style="text-align:center">🔒 Payments are processed securely. StreamVault never stores your full card number.</p>
+</div>
+<aside class="panel" id="summary"></aside></div></section></main><footer><div class="wrap foot-grid">
+<div><a class="logo" href="index.html">Stream<span>Vault</span></a><p>StreamVault Originals, films, series and documentaries in Bangla, English and Hindi — in up to 4K Dolby Vision, on every screen you own.</p><p>📞 16247 · ✉️ support@streamvault.example<br>Level 8, Gulshan Avenue, Dhaka 1212</p></div>
+<div><h4>Watch</h4><a href="browse.html">Browse everything</a><a href="browse.html?type=Series">Series</a><a href="browse.html?type=Movie">Movies</a><a href="browse.html?genre=Documentary">Documentaries</a><a href="browse.html?genre=Kids%20%26%20Family">Kids &amp; Family</a></div>
+<div><h4>Plans &amp; account</h4><a href="plans.html">Plans &amp; pricing</a><a href="profiles.html">Profiles</a><a href="dashboard.html">My account</a><a href="signup.html">Start free trial</a><a href="login.html">Sign in</a></div>
+<div><h4>Company</h4><a href="about.html">About StreamVault</a><a href="contact.html">Contact us</a><a href="faq.html">Help &amp; FAQ</a><a href="faq.html#cancel">Cancellation</a><a href="contact.html#press">Press</a></div>
+</div><div class="wrap foot-base"><span>© <span id="year"></span> StreamVault Ltd. All titles are StreamVault Originals or licensed for streaming.</span><span>Privacy · Terms · Cookies · Accessibility</span></div></footer>
+<script src="data.js"></script><script src="app.js"></script><script>if(!currentUser()){toast("Create your account first — it takes a minute",false);setTimeout(()=>location.href="signup.html?next="+encodeURIComponent("checkout.html"+location.search),800)}
+const plan=planById(new URLSearchParams(location.search).get("plan"))||PLANS[1];
+let payMethod="bKash",promoApplied=false;
+const trialEnd=new Date(Date.now()+7*864e5),fmtD=d=>d.toLocaleDateString("en-GB",{day:"numeric",month:"long",year:"numeric"});
+function renderSummary(){const disc=promoApplied?Math.round(plan.price*0.2):0;
+ $("#summary").innerHTML=`<h3>Your plan</h3>
+ <div class="list-row"><div><h4>${plan.name} plan</h4><p>${plan.quality} · ${plan.screens} screen${plan.screens>1?"s":""} · ${plan.devices}</p></div><b style="margin-left:auto">${money(plan.price)}/mo</b></div>
+ ${promoApplied?`<div class="list-row"><div><h4>STREAM20</h4><p>20% off your first 3 months</p></div><b style="margin-left:auto;color:var(--green)">−${money(disc)}/mo</b></div>`:""}
+ <div class="list-row"><div><h4>Due today</h4><p>7-day free trial until ${fmtD(trialEnd)}</p></div><b style="margin-left:auto;font-size:1.3rem">৳0</b></div>
+ <p class="form-note">First charge ${money(plan.price-disc)} on ${fmtD(trialEnd)}${promoApplied?", then "+money(plan.price)+" from month 4":""}. Cancel anytime before then and pay nothing.</p>
+ <a href="plans.html" style="color:var(--accent);font-weight:750">Change plan →</a>`}
+renderSummary();
+$$("#pay-chips .chip").forEach(c=>c.onclick=()=>{payMethod=c.dataset.pay;$$("#pay-chips .chip").forEach(x=>x.classList.toggle("on",x===c));
+ $("#pay-mobile").style.display=payMethod==="Card"?"none":"block";$("#pay-card").style.display=payMethod==="Card"?"block":"none";
+ $("#phone-label").textContent=payMethod+" number";$$(".pay-name").forEach(e=>e.textContent=payMethod)});
+$("#in-cardnum").addEventListener("input",e=>{e.target.value=e.target.value.replace(/\D/g,"").slice(0,16).replace(/(\d{4})(?=\d)/g,"$1 ")});
+$("#in-expiry").addEventListener("input",e=>{let v=e.target.value.replace(/\D/g,"").slice(0,4);e.target.value=v.length>2?v.slice(0,2)+"/"+v.slice(2):v});
+$("#btn-promo").onclick=()=>{const code=$("#in-promo").value.trim().toUpperCase();
+ if(code==="STREAM20"){promoApplied=true;fieldError("promo","");$("#promo-note").textContent="✓ STREAM20 applied — 20% off your first 3 months.";toast("Promo applied: 20% off for 3 months")}
+ else{promoApplied=false;fieldError("promo","That code isn't valid. Try STREAM20.");$("#promo-note").textContent=""}
+ renderSummary()};
+$("#btn-pay").onclick=()=>{
+ let ok=true;
+ if(payMethod==="Card"){
+  if($("#in-cardname").value.trim().length<3){fieldError("cardname","Enter the name on the card.");ok=false}else fieldError("cardname","");
+  if($("#in-cardnum").value.replace(/\D/g,"").length!==16){fieldError("cardnum","Enter a valid 16-digit card number.");ok=false}else fieldError("cardnum","");
+  const ex=$("#in-expiry").value.match(/^(0[1-9]|1[0-2])\/(\d{2})$/);
+  if(!ex||new Date(2000+ +ex[2],+ex[1])<new Date()){fieldError("expiry","Enter a future expiry date.");ok=false}else fieldError("expiry","");
+  if(!/^\d{3,4}$/.test($("#in-cvv").value)){fieldError("cvv","Enter the 3-digit CVV.");ok=false}else fieldError("cvv","");
+ }else{
+  if(!/^01[3-9]\d{8}$/.test($("#in-phone").value.replace(/[\s-]/g,""))){fieldError("phone","Enter a valid 11-digit mobile number starting with 01.");ok=false}else fieldError("phone","");
+ }
+ if(!$("#in-agree").checked){toast("Please agree to the terms to continue",false);ok=false}
+ if(!ok)return;
+ const btn=$("#btn-pay");btn.disabled=true;btn.textContent="Starting your trial…";
+ setTimeout(()=>{store.set("subscription",{plan:plan.id,method:payMethod,promo:promoApplied?"STREAM20":null,started:fmtD(new Date()),renews:fmtD(new Date(Date.now()+37*864e5)),trialEnds:fmtD(trialEnd)});
+  toast("Welcome to StreamVault "+plan.name+" — your 7 free days start now 🎬");
+  setTimeout(()=>location.href="profiles.html",1100)},900)};</script></body></html>

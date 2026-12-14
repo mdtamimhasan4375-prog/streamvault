@@ -1,0 +1,48 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Browse films & series — StreamVault</title><meta name="description" content="Browse the full StreamVault catalogue — search and filter films, series and documentaries by genre, rating and type.">
+<link rel="stylesheet" href="style.css"></head><body><div class="topbar"><div class="wrap"><span>🎬 <b>7 days free</b> on every plan · Cancel anytime</span><span>Code <b>STREAM20</b> for 20% off your first 3 months</span></div></div>
+<header class="site"><div class="wrap head-row">
+<button class="icon-btn" id="menu-btn" aria-label="Menu">☰</button>
+<a class="logo" href="index.html">Stream<span>Vault</span><small>Films · Series · Originals</small></a>
+<div class="searchbox"><input id="header-search" type="text" placeholder="Titles, genres, people…"><button onclick="const v=document.getElementById('header-search').value.trim();if(v)location.href='browse.html?q='+encodeURIComponent(v)">Search</button></div>
+<nav class="main" id="main-nav"><a href="index.html" class="">Home</a><a href="browse.html" class="active">Browse</a><a href="browse.html?type=Series" class="">Series</a><a href="browse.html?type=Movie" class="">Movies</a><a href="plans.html" class="">Plans</a><a href="about.html" class="">About</a></nav>
+<div class="head-actions"><button class="icon-btn" id="theme-btn" aria-label="Toggle theme">☀</button>
+<a id="account-link" href="login.html" style="font-weight:750">Sign in</a></div></div></header><main class="wrap"><section>
+<div class="sec-head"><div><h2 id="browse-title">Browse StreamVault</h2><p class="sub" id="result-count"></p></div></div>
+<div class="filters">
+<label>Search<input type="text" id="f-q" placeholder="Title, genre, actor…" style="min-width:220px"></label>
+<label>Type<select id="f-type"><option value="">All types</option><option>Movie</option><option>Series</option><option>Documentary</option></select></label>
+<label>Genre<select id="f-genre"><option value="">All genres</option></select></label>
+<label>Minimum rating<select id="f-rating"><option value="0">Any rating</option><option value="8.5">★ 8.5 &amp; up</option><option value="8.8">★ 8.8 &amp; up</option><option value="9">★ 9.0 &amp; up</option></select></label>
+<label>Sort by<select id="f-sort"><option value="match">Best match</option><option value="rating">Highest rated</option><option value="new">Newest first</option><option value="az">Title A–Z</option></select></label>
+<button class="btn outline small" id="f-clear" style="align-self:flex-end">Clear filters</button>
+</div>
+<div class="chips" id="genre-chips"></div>
+<div class="grid" id="browse-grid"></div>
+<div class="empty" id="browse-empty" style="display:none"><div class="big">🎞️</div><h3>Nothing matches that search — yet</h3><p>Try a different title, genre or actor, or clear the filters to see the full catalogue.</p><button class="btn" onclick="clearFilters()">Clear all filters</button></div>
+</section></main><footer><div class="wrap foot-grid">
+<div><a class="logo" href="index.html">Stream<span>Vault</span></a><p>StreamVault Originals, films, series and documentaries in Bangla, English and Hindi — in up to 4K Dolby Vision, on every screen you own.</p><p>📞 16247 · ✉️ support@streamvault.example<br>Level 8, Gulshan Avenue, Dhaka 1212</p></div>
+<div><h4>Watch</h4><a href="browse.html">Browse everything</a><a href="browse.html?type=Series">Series</a><a href="browse.html?type=Movie">Movies</a><a href="browse.html?genre=Documentary">Documentaries</a><a href="browse.html?genre=Kids%20%26%20Family">Kids &amp; Family</a></div>
+<div><h4>Plans &amp; account</h4><a href="plans.html">Plans &amp; pricing</a><a href="profiles.html">Profiles</a><a href="dashboard.html">My account</a><a href="signup.html">Start free trial</a><a href="login.html">Sign in</a></div>
+<div><h4>Company</h4><a href="about.html">About StreamVault</a><a href="contact.html">Contact us</a><a href="faq.html">Help &amp; FAQ</a><a href="faq.html#cancel">Cancellation</a><a href="contact.html#press">Press</a></div>
+</div><div class="wrap foot-base"><span>© <span id="year"></span> StreamVault Ltd. All titles are StreamVault Originals or licensed for streaming.</span><span>Privacy · Terms · Cookies · Accessibility</span></div></footer>
+<script src="data.js"></script><script src="app.js"></script><script>const params=new URLSearchParams(location.search);
+$("#f-genre").innerHTML='<option value="">All genres</option>'+GENRES.map(g=>`<option>${g}</option>`).join("");
+$("#genre-chips").innerHTML=['All',...GENRES].map(g=>`<button class="chip" data-g="${g}">${g}</button>`).join("");
+if(params.get("q"))$("#f-q").value=params.get("q");
+if(params.get("type")){$("#f-type").value=params.get("type");$("#browse-title").textContent=params.get("type")==="Series"?"Series":params.get("type")+"s"}
+if(params.get("genre"))$("#f-genre").value=params.get("genre");
+function render(){
+ const q=$("#f-q").value.trim().toLowerCase(),ty=$("#f-type").value,g=$("#f-genre").value,r=parseFloat($("#f-rating").value),s=$("#f-sort").value;
+ let list=TITLES.filter(t=>(!ty||t.type===ty)&&(!g||t.genre===g)&&t.rating>=r&&(!q||(t.title+" "+t.genre+" "+t.type+" "+t.cast.join(" ")+" "+t.director).toLowerCase().includes(q)));
+ if(s==="rating")list.sort((a,b)=>b.rating-a.rating);else if(s==="new")list.sort((a,b)=>b.year-a.year||b.match-a.match);else if(s==="az")list.sort((a,b)=>a.title.localeCompare(b.title));else list.sort((a,b)=>b.match-a.match);
+ $("#browse-grid").innerHTML=list.map(cardHTML).join("");
+ $("#browse-empty").style.display=list.length?"none":"block";
+ $("#result-count").textContent=list.length+" title"+(list.length===1?"":"s")+" · in Bangla, English & Hindi · up to 4K Dolby Vision";
+ $$("#genre-chips .chip").forEach(c=>c.classList.toggle("on",(c.dataset.g==="All"&&!g)||c.dataset.g===g));
+}
+function clearFilters(){$("#f-q").value="";$("#f-type").value="";$("#f-genre").value="";$("#f-rating").value="0";$("#f-sort").value="match";$("#browse-title").textContent="Browse StreamVault";render()}
+["f-q","f-type","f-genre","f-rating","f-sort"].forEach(id=>$("#"+id).addEventListener("input",render));
+$("#f-clear").onclick=clearFilters;
+$$("#genre-chips .chip").forEach(c=>c.onclick=()=>{$("#f-genre").value=c.dataset.g==="All"?"":c.dataset.g;render()});
+render();</script></body></html>

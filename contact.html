@@ -1,0 +1,44 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Contact us — StreamVault</title><meta name="description" content="Contact StreamVault support — call 16247, email us, or send a message. Average first reply under 4 hours.">
+<link rel="stylesheet" href="style.css"></head><body><div class="topbar"><div class="wrap"><span>🎬 <b>7 days free</b> on every plan · Cancel anytime</span><span>Code <b>STREAM20</b> for 20% off your first 3 months</span></div></div>
+<header class="site"><div class="wrap head-row">
+<button class="icon-btn" id="menu-btn" aria-label="Menu">☰</button>
+<a class="logo" href="index.html">Stream<span>Vault</span><small>Films · Series · Originals</small></a>
+<div class="searchbox"><input id="header-search" type="text" placeholder="Titles, genres, people…"><button onclick="const v=document.getElementById('header-search').value.trim();if(v)location.href='browse.html?q='+encodeURIComponent(v)">Search</button></div>
+<nav class="main" id="main-nav"><a href="index.html" class="">Home</a><a href="browse.html" class="">Browse</a><a href="browse.html?type=Series" class="">Series</a><a href="browse.html?type=Movie" class="">Movies</a><a href="plans.html" class="">Plans</a><a href="about.html" class="">About</a></nav>
+<div class="head-actions"><button class="icon-btn" id="theme-btn" aria-label="Toggle theme">☀</button>
+<a id="account-link" href="login.html" style="font-weight:750">Sign in</a></div></div></header><main class="wrap"><section>
+<div class="sec-head"><div><h2>Contact StreamVault</h2><p class="sub">Real humans, seven days a week — average first reply under 4 hours.</p></div></div>
+<div class="two-col"><div class="panel"><h3>Send us a message</h3>
+<form id="contact-form" novalidate>
+<div class="field" id="f-name"><label>Your name</label><input type="text" id="in-name" placeholder="Your name"><div class="err">Enter your name.</div></div>
+<div class="field" id="f-email"><label>Email</label><input type="email" id="in-email" placeholder="you@example.com"><div class="err">Enter a valid email address.</div></div>
+<div class="field"><label>Topic</label><select id="in-topic"><option>Account &amp; billing</option><option>Playback problem</option><option>Plans &amp; payment</option><option>Content request</option><option id="press">Press &amp; partnerships</option><option>Something else</option></select></div>
+<div class="field" id="f-msg"><label>Message</label><textarea id="in-msg" rows="5" placeholder="How can we help?"></textarea><div class="err">Tell us a little more (at least 10 characters).</div></div>
+<button class="btn" type="submit" style="width:100%;justify-content:center">Send message</button></form>
+<p class="left-note" id="contact-done"></p></div>
+<aside>
+<div class="panel"><h3>Talk to us now</h3>
+<p>📞 <b>16247</b> — free from any Bangladeshi number, 8am–midnight daily</p>
+<p>✉️ <b>support@streamvault.example</b></p>
+<p>💬 Live chat inside the app, 24/7 for Premium members</p></div>
+<div class="panel"><h3>Head office</h3><p style="color:var(--muted)">Level 8, Gulshan Avenue<br>Dhaka 1212, Bangladesh</p>
+<img src="images/skyline-dusk.jpg" alt="Dhaka skyline at dusk" style="border-radius:12px"></div>
+<div class="panel"><h3>Quick answers</h3><p style="color:var(--muted)">Billing, downloads, profiles and cancellation are covered in the help centre.</p>
+<a class="btn outline small" href="faq.html">Open Help &amp; FAQ</a></div>
+</aside></div></section></main><footer><div class="wrap foot-grid">
+<div><a class="logo" href="index.html">Stream<span>Vault</span></a><p>StreamVault Originals, films, series and documentaries in Bangla, English and Hindi — in up to 4K Dolby Vision, on every screen you own.</p><p>📞 16247 · ✉️ support@streamvault.example<br>Level 8, Gulshan Avenue, Dhaka 1212</p></div>
+<div><h4>Watch</h4><a href="browse.html">Browse everything</a><a href="browse.html?type=Series">Series</a><a href="browse.html?type=Movie">Movies</a><a href="browse.html?genre=Documentary">Documentaries</a><a href="browse.html?genre=Kids%20%26%20Family">Kids &amp; Family</a></div>
+<div><h4>Plans &amp; account</h4><a href="plans.html">Plans &amp; pricing</a><a href="profiles.html">Profiles</a><a href="dashboard.html">My account</a><a href="signup.html">Start free trial</a><a href="login.html">Sign in</a></div>
+<div><h4>Company</h4><a href="about.html">About StreamVault</a><a href="contact.html">Contact us</a><a href="faq.html">Help &amp; FAQ</a><a href="faq.html#cancel">Cancellation</a><a href="contact.html#press">Press</a></div>
+</div><div class="wrap foot-base"><span>© <span id="year"></span> StreamVault Ltd. All titles are StreamVault Originals or licensed for streaming.</span><span>Privacy · Terms · Cookies · Accessibility</span></div></footer>
+<script src="data.js"></script><script src="app.js"></script><script>const u=currentUser();if(u){$("#in-name").value=u.name;$("#in-email").value=u.email}
+$("#contact-form").addEventListener("submit",e=>{e.preventDefault();let ok=true;
+ if($("#in-name").value.trim().length<2){fieldError("name","Enter your name.");ok=false}else fieldError("name","");
+ if(!validEmail($("#in-email").value.trim())){fieldError("email","Enter a valid email address.");ok=false}else fieldError("email","");
+ if($("#in-msg").value.trim().length<10){fieldError("msg","Tell us a little more (at least 10 characters).");ok=false}else fieldError("msg","");
+ if(!ok)return;
+ const ref="SV-"+Math.floor(100000+Math.random()*900000);
+ const msgs=store.get("messages",[]);msgs.push({ref,topic:$("#in-topic").value,at:new Date().toISOString()});store.set("messages",msgs);
+ $("#contact-done").innerHTML="✓ Message sent. Your reference is <b>"+ref+"</b> — we'll reply to "+$("#in-email").value.trim()+" within 4 working hours.";
+ toast("Message sent · Reference "+ref);e.target.reset();if(u){$("#in-name").value=u.name;$("#in-email").value=u.email}});</script></body></html>

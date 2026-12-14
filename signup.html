@@ -1,0 +1,35 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Start your free trial — StreamVault</title><meta name="description" content="Create your StreamVault account and start 7 free days of films, series and Originals in up to 4K.">
+<link rel="stylesheet" href="style.css"></head><body><div class="topbar"><div class="wrap"><span>🎬 <b>7 days free</b> on every plan · Cancel anytime</span><span>Code <b>STREAM20</b> for 20% off your first 3 months</span></div></div>
+<header class="site"><div class="wrap head-row">
+<button class="icon-btn" id="menu-btn" aria-label="Menu">☰</button>
+<a class="logo" href="index.html">Stream<span>Vault</span><small>Films · Series · Originals</small></a>
+<div class="searchbox"><input id="header-search" type="text" placeholder="Titles, genres, people…"><button onclick="const v=document.getElementById('header-search').value.trim();if(v)location.href='browse.html?q='+encodeURIComponent(v)">Search</button></div>
+<nav class="main" id="main-nav"><a href="index.html" class="">Home</a><a href="browse.html" class="">Browse</a><a href="browse.html?type=Series" class="">Series</a><a href="browse.html?type=Movie" class="">Movies</a><a href="plans.html" class="">Plans</a><a href="about.html" class="">About</a></nav>
+<div class="head-actions"><button class="icon-btn" id="theme-btn" aria-label="Toggle theme">☀</button>
+<a id="account-link" href="login.html" style="font-weight:750">Sign in</a></div></div></header><main class="wrap"><div class="auth-wrap"><div class="auth-card"><h1>Start 7 free days</h1><p class="form-note">Unlimited films, series and Originals. Cancel anytime — we'll remind you before the trial ends.</p>
+<form id="signup-form" novalidate>
+<div class="field" id="f-name"><label>Full name</label><input type="text" id="in-name" placeholder="Your name" autocomplete="name"><div class="err">Enter your name.</div></div>
+<div class="field" id="f-email"><label>Email</label><input type="email" id="in-email" placeholder="you@example.com" autocomplete="email"><div class="err">Enter a valid email address.</div></div>
+<div class="field" id="f-password"><label>Create a password</label><input type="password" id="in-password" placeholder="At least 6 characters" autocomplete="new-password"><div class="err">Use at least 6 characters.</div></div>
+<button class="btn" type="submit">Create account</button></form>
+<p class="form-note" style="margin-top:14px">By creating an account you agree to the Terms of Use and Privacy Policy. Next, you'll pick a plan — nothing is charged during your free trial.</p>
+<p class="form-note">Already a member? <a href="login.html" style="color:var(--accent);font-weight:750">Sign in</a></p></div></div></main><footer><div class="wrap foot-grid">
+<div><a class="logo" href="index.html">Stream<span>Vault</span></a><p>StreamVault Originals, films, series and documentaries in Bangla, English and Hindi — in up to 4K Dolby Vision, on every screen you own.</p><p>📞 16247 · ✉️ support@streamvault.example<br>Level 8, Gulshan Avenue, Dhaka 1212</p></div>
+<div><h4>Watch</h4><a href="browse.html">Browse everything</a><a href="browse.html?type=Series">Series</a><a href="browse.html?type=Movie">Movies</a><a href="browse.html?genre=Documentary">Documentaries</a><a href="browse.html?genre=Kids%20%26%20Family">Kids &amp; Family</a></div>
+<div><h4>Plans &amp; account</h4><a href="plans.html">Plans &amp; pricing</a><a href="profiles.html">Profiles</a><a href="dashboard.html">My account</a><a href="signup.html">Start free trial</a><a href="login.html">Sign in</a></div>
+<div><h4>Company</h4><a href="about.html">About StreamVault</a><a href="contact.html">Contact us</a><a href="faq.html">Help &amp; FAQ</a><a href="faq.html#cancel">Cancellation</a><a href="contact.html#press">Press</a></div>
+</div><div class="wrap foot-base"><span>© <span id="year"></span> StreamVault Ltd. All titles are StreamVault Originals or licensed for streaming.</span><span>Privacy · Terms · Cookies · Accessibility</span></div></footer>
+<script src="data.js"></script><script src="app.js"></script><script>$("#signup-form").addEventListener("submit",e=>{e.preventDefault();
+ const name=$("#in-name").value.trim(),email=$("#in-email").value.trim().toLowerCase(),pw=$("#in-password").value;let ok=true;
+ if(name.length<2){fieldError("name","Enter your name.");ok=false}else fieldError("name","");
+ if(!validEmail(email)){fieldError("email","Enter a valid email address.");ok=false}else fieldError("email","");
+ if(pw.length<6){fieldError("password","Use at least 6 characters.");ok=false}else fieldError("password","");
+ if(!ok)return;
+ const users=store.get("users",{});
+ if(users[email]){fieldError("email","An account already exists for this email — sign in instead.");return}
+ users[email]={name,pw:hash(email+":"+pw)};store.set("users",users);
+ store.set("session",{name,email});ensureProfiles({name,email});
+ toast("Account created — welcome to StreamVault, "+name.split(" ")[0]+" 🎬");
+ const next=new URLSearchParams(location.search).get("next");
+ setTimeout(()=>location.href=next||"plans.html",900)});</script></body></html>

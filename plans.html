@@ -1,0 +1,41 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Plans & pricing — StreamVault</title><meta name="description" content="StreamVault plans from ৳199/month — Mobile, Standard and Premium in up to 4K Dolby Vision. 7 days free, cancel anytime.">
+<link rel="stylesheet" href="style.css"></head><body><div class="topbar"><div class="wrap"><span>🎬 <b>7 days free</b> on every plan · Cancel anytime</span><span>Code <b>STREAM20</b> for 20% off your first 3 months</span></div></div>
+<header class="site"><div class="wrap head-row">
+<button class="icon-btn" id="menu-btn" aria-label="Menu">☰</button>
+<a class="logo" href="index.html">Stream<span>Vault</span><small>Films · Series · Originals</small></a>
+<div class="searchbox"><input id="header-search" type="text" placeholder="Titles, genres, people…"><button onclick="const v=document.getElementById('header-search').value.trim();if(v)location.href='browse.html?q='+encodeURIComponent(v)">Search</button></div>
+<nav class="main" id="main-nav"><a href="index.html" class="">Home</a><a href="browse.html" class="">Browse</a><a href="browse.html?type=Series" class="">Series</a><a href="browse.html?type=Movie" class="">Movies</a><a href="plans.html" class="active">Plans</a><a href="about.html" class="">About</a></nav>
+<div class="head-actions"><button class="icon-btn" id="theme-btn" aria-label="Toggle theme">☀</button>
+<a id="account-link" href="login.html" style="font-weight:750">Sign in</a></div></div></header><main class="wrap"><section>
+<div class="sec-head"><div><h2>Plans for every screen</h2><p class="sub">7 days free on every plan · Prices in BDT, VAT included · Cancel anytime in two taps.</p></div></div>
+<div class="plans" id="plans-grid"></div>
+<div class="promo-strip"><div><h2>STREAM20 — 20% off your first 3 months</h2><p>Applied automatically at checkout when you enter the code. Stacks with your 7 free days.</p></div><a class="btn play" href="signup.html">Start free trial</a></div>
+<section><div class="sec-head"><div><h2>Compare plans</h2></div></div>
+<div style="overflow-x:auto"><table class="compare" id="compare-table"></table></div></section>
+<section><div class="sec-head"><div><h2>Every plan includes</h2></div></div>
+<div class="devices">
+<div class="device"><div class="ic">🎬</div><h3>Full catalogue</h3><p>Every film, series and StreamVault Original — no titles locked behind a higher tier.</p></div>
+<div class="device"><div class="ic">👨‍👩‍👧</div><h3>5 profiles</h3><p>Separate lists and recommendations for everyone, plus PIN-protected kids profiles.</p></div>
+<div class="device"><div class="ic">⬇️</div><h3>Offline downloads</h3><p>Save films and episodes to watch on the bus, the train or a flight — no data needed.</p></div>
+<div class="device"><div class="ic">🚫</div><h3>No ads, ever</h3><p>Uninterrupted watching on every plan, with Bangla, English and Hindi subtitles.</p></div>
+</div></section>
+<section><div class="sec-head"><div><h2>Plan questions</h2></div><a href="faq.html" style="font-weight:750;color:var(--accent)">All FAQs →</a></div><div id="faq-plans"></div></section>
+</section></main><footer><div class="wrap foot-grid">
+<div><a class="logo" href="index.html">Stream<span>Vault</span></a><p>StreamVault Originals, films, series and documentaries in Bangla, English and Hindi — in up to 4K Dolby Vision, on every screen you own.</p><p>📞 16247 · ✉️ support@streamvault.example<br>Level 8, Gulshan Avenue, Dhaka 1212</p></div>
+<div><h4>Watch</h4><a href="browse.html">Browse everything</a><a href="browse.html?type=Series">Series</a><a href="browse.html?type=Movie">Movies</a><a href="browse.html?genre=Documentary">Documentaries</a><a href="browse.html?genre=Kids%20%26%20Family">Kids &amp; Family</a></div>
+<div><h4>Plans &amp; account</h4><a href="plans.html">Plans &amp; pricing</a><a href="profiles.html">Profiles</a><a href="dashboard.html">My account</a><a href="signup.html">Start free trial</a><a href="login.html">Sign in</a></div>
+<div><h4>Company</h4><a href="about.html">About StreamVault</a><a href="contact.html">Contact us</a><a href="faq.html">Help &amp; FAQ</a><a href="faq.html#cancel">Cancellation</a><a href="contact.html#press">Press</a></div>
+</div><div class="wrap foot-base"><span>© <span id="year"></span> StreamVault Ltd. All titles are StreamVault Originals or licensed for streaming.</span><span>Privacy · Terms · Cookies · Accessibility</span></div></footer>
+<script src="data.js"></script><script src="app.js"></script><script>const sub=subscription();
+$("#plans-grid").innerHTML=PLANS.map(p=>`<div class="plan ${p.id==="standard"?"hot":""}"><span class="tag">${p.tag}</span>
+<h3>${p.name}</h3><div class="price">${money(p.price)}<small>/month</small> <s>${money(p.old)}</s></div>
+<p class="sub">${p.quality} · ${p.devices}</p>
+<ul>${p.features.map(f=>`<li>${f}</li>`).join("")}</ul>
+${sub&&sub.plan===p.id?`<button class="btn outline" disabled style="width:100%;justify-content:center">✓ Your current plan</button><p class="left-note" style="text-align:center">Renews ${sub.renews} · <a href="dashboard.html" style="color:var(--accent)">Manage in your account</a></p>`
+:`<button class="btn" style="width:100%;justify-content:center" onclick="choosePlan('${p.id}')">${sub?"Switch to "+p.name:"Start 7 free days"}</button>`}
+</div>`).join("");
+function choosePlan(id){if(!requireAuth("checkout.html?plan="+id))return;location.href="checkout.html?plan="+id}
+const rows=[["Monthly price",...PLANS.map(p=>money(p.price))],["Video quality",...PLANS.map(p=>p.quality)],["Screens at once",...PLANS.map(p=>p.screens)],["Devices",...PLANS.map(p=>p.devices)],["Download devices",...PLANS.map(p=>p.id==="mobile"?1:p.id==="standard"?2:4)],["Kids profiles","✓","✓","✓"],["Early access to Originals","—","—","✓"],["Ads","None","None","None"]];
+$("#compare-table").innerHTML="<tr><th></th>"+PLANS.map(p=>`<th>${p.name}</th>`).join("")+"</tr>"+rows.map(r=>"<tr><td><b>"+r[0]+"</b></td>"+r.slice(1).map(c=>`<td>${c}</td>`).join("")+"</tr>").join("");
+$("#faq-plans").innerHTML=FAQS.slice(1,4).concat([FAQS[7]]).map(f=>`<div class="faq-item"><button class="faq-q" onclick="this.parentElement.classList.toggle('open')">${f[0]}<span>+</span></button><div class="faq-a">${f[1]}</div></div>`).join("");</script></body></html>

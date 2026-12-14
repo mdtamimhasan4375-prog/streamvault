@@ -1,0 +1,75 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Watch — StreamVault</title><meta name="description" content="Watch on StreamVault with subtitles in Bangla, English and Hindi, downloads and Continue Watching on every device.">
+<link rel="stylesheet" href="style.css"></head><body><div class="topbar"><div class="wrap"><span>🎬 <b>7 days free</b> on every plan · Cancel anytime</span><span>Code <b>STREAM20</b> for 20% off your first 3 months</span></div></div>
+<header class="site"><div class="wrap head-row">
+<button class="icon-btn" id="menu-btn" aria-label="Menu">☰</button>
+<a class="logo" href="index.html">Stream<span>Vault</span><small>Films · Series · Originals</small></a>
+<div class="searchbox"><input id="header-search" type="text" placeholder="Titles, genres, people…"><button onclick="const v=document.getElementById('header-search').value.trim();if(v)location.href='browse.html?q='+encodeURIComponent(v)">Search</button></div>
+<nav class="main" id="main-nav"><a href="index.html" class="">Home</a><a href="browse.html" class="active">Browse</a><a href="browse.html?type=Series" class="">Series</a><a href="browse.html?type=Movie" class="">Movies</a><a href="plans.html" class="">Plans</a><a href="about.html" class="">About</a></nav>
+<div class="head-actions"><button class="icon-btn" id="theme-btn" aria-label="Toggle theme">☀</button>
+<a id="account-link" href="login.html" style="font-weight:750">Sign in</a></div></div></header><main class="wrap"><div id="watch-root"></div></main><footer><div class="wrap foot-grid">
+<div><a class="logo" href="index.html">Stream<span>Vault</span></a><p>StreamVault Originals, films, series and documentaries in Bangla, English and Hindi — in up to 4K Dolby Vision, on every screen you own.</p><p>📞 16247 · ✉️ support@streamvault.example<br>Level 8, Gulshan Avenue, Dhaka 1212</p></div>
+<div><h4>Watch</h4><a href="browse.html">Browse everything</a><a href="browse.html?type=Series">Series</a><a href="browse.html?type=Movie">Movies</a><a href="browse.html?genre=Documentary">Documentaries</a><a href="browse.html?genre=Kids%20%26%20Family">Kids &amp; Family</a></div>
+<div><h4>Plans &amp; account</h4><a href="plans.html">Plans &amp; pricing</a><a href="profiles.html">Profiles</a><a href="dashboard.html">My account</a><a href="signup.html">Start free trial</a><a href="login.html">Sign in</a></div>
+<div><h4>Company</h4><a href="about.html">About StreamVault</a><a href="contact.html">Contact us</a><a href="faq.html">Help &amp; FAQ</a><a href="faq.html#cancel">Cancellation</a><a href="contact.html#press">Press</a></div>
+</div><div class="wrap foot-base"><span>© <span id="year"></span> StreamVault Ltd. All titles are StreamVault Originals or licensed for streaming.</span><span>Privacy · Terms · Cookies · Accessibility</span></div></footer>
+<script src="data.js"></script><script src="app.js"></script><script>const params=new URLSearchParams(location.search);
+const t=byId(params.get("id"))||TITLES[0];
+const ep=Math.min(Math.max(parseInt(params.get("ep")||"1"),1),Math.max(t.eps.length,1));
+if(!currentUser()){toast("Sign in to start watching",false);setTimeout(()=>location.href="login.html?next="+encodeURIComponent("watch.html"+location.search),700)}
+document.title="Watching "+t.title+" — StreamVault";
+const totalSecs=t.mins*60;
+const saved=progress[t.id]&&(!t.eps.length||progress[t.id].ep===ep)?progress[t.id]:null;
+let pos=saved?Math.round(totalSecs*saved.pct/100):0,playing=false,speed=1,timer=null;
+$("#watch-root").innerHTML=`
+<p style="margin:20px 0 0"><a href="title.html?id=${t.id}" style="color:var(--accent);font-weight:750">← Back to ${t.title}</a></p>
+<div class="player paused" id="player"><div class="screen">
+<img src="images/${t.img}" alt="${t.title}"><div class="vignette"></div>
+<button class="big-play" id="big-play" aria-label="Play"><span>▶</span></button>
+<div class="controls">
+<input class="seek" id="seek" type="range" min="0" max="${totalSecs}" value="${pos}" aria-label="Seek">
+<div class="ctrl-row">
+<button id="btn-play" aria-label="Play or pause">▶</button>
+<button id="btn-back" aria-label="Back 10 seconds">⏪</button>
+<button id="btn-fwd" aria-label="Forward 10 seconds">⏩</button>
+<span class="time" id="time-label"></span>
+<span style="font-weight:800">${t.title}${t.eps.length?" · S1:E"+ep+" “"+t.eps[ep-1]+"”":""}</span>
+<span style="margin-left:auto"></span>
+<label style="font-size:.85rem">Subtitles <select id="sel-subs"><option>Bangla</option><option>English</option><option>Hindi</option><option>Off</option></select></label>
+<label style="font-size:.85rem">Quality <select id="sel-quality"><option>Auto (${t.quality})</option><option>1080p</option><option>720p</option><option>480p · Data saver</option></select></label>
+<label style="font-size:.85rem">Speed <select id="sel-speed"><option value="0.75">0.75×</option><option value="1" selected>1×</option><option value="1.25">1.25×</option><option value="1.5">1.5×</option></select></label>
+<button id="btn-full" aria-label="Fullscreen">⛶</button>
+</div></div></div></div>
+<div class="two-col"><div class="panel"><h3>${t.title}${t.eps.length?" — Episode "+ep+": "+t.eps[ep-1]:""}</h3>
+<div class="meta-line" style="color:var(--muted)"><span class="match">${t.match}% Match</span><span>★ ${t.rating}</span><span>${t.year}</span><span class="age" style="border-color:var(--line)">${t.age}</span><span>${t.dur}</span><span>${t.genre}</span></div>
+<p style="color:var(--muted)">${t.synopsis}</p>
+<div class="hero-actions">
+<button class="btn outline small" data-list-btn="${t.id}" onclick="toggleList('${t.id}',this)">${mylist.includes(t.id)?"✓ My List":"+ My List"}</button>
+<button class="btn outline small" data-dl-btn="${t.id}" onclick="toggleDownload('${t.id}',this)">${downloads.includes(t.id)?"✓ Downloaded":"⬇ Download"}</button>
+${t.eps.length&&ep<t.eps.length?`<button class="btn small" onclick="playTitle('${t.id}',${ep+1})">Next episode ▶</button>`:""}
+</div></div>
+<aside class="panel"><h3>Up next</h3><div id="upnext"></div></aside></div>`;
+const upNext=t.eps.length&&ep<t.eps.length?null:TITLES.filter(x=>x.id!==t.id&&x.genre===t.genre).slice(0,4);
+$("#upnext").innerHTML=t.eps.length&&ep<t.eps.length
+?`<div class="list-row"><img src="images/${t.img}" alt=""><div><h4>S1:E${ep+1} ${t.eps[ep]}</h4><p>${t.mins-2+ep} min · ${t.quality}</p></div><button class="btn small" style="margin-left:auto" onclick="playTitle('${t.id}',${ep+1})">▶ Play</button></div>`
+:upNext.map(x=>`<div class="list-row"><img src="images/${x.img}" alt="${x.title}"><div><h4><a href="title.html?id=${x.id}">${x.title}</a></h4><p>${x.match}% Match · ★ ${x.rating} · ${x.dur}</p></div><button class="btn small" style="margin-left:auto" onclick="playTitle('${x.id}')">▶</button></div>`).join("");
+const fmt=s=>{s=Math.max(0,Math.floor(s));const h=Math.floor(s/3600),m=Math.floor(s%3600/60),x=s%60;return(h?h+":":"")+String(m).padStart(2,"0")+":"+String(x).padStart(2,"0")};
+function saveProgress(){const pct=Math.min(100,Math.round(pos/totalSecs*100));const leftMin=Math.max(1,Math.round((totalSecs-pos)/60));
+ if(pct>=97){delete progress[t.id]}else{progress[t.id]={pct,ep:t.eps.length?ep:null,left:leftMin+" min",at:Date.now()}}
+ store.set("progress",progress)}
+function renderTime(){$("#seek").value=pos;$("#time-label").textContent=fmt(pos)+" / "+fmt(totalSecs)}
+function setPlaying(on){playing=on;$("#player").classList.toggle("paused",!on);$("#big-play").style.display=on?"none":"grid";$("#btn-play").textContent=on?"⏸":"▶";
+ clearInterval(timer);if(on){timer=setInterval(()=>{pos+=speed;if(pos>=totalSecs){pos=totalSecs;setPlaying(false);saveProgress();toast("Finished "+t.title+" — nice pick. Check Up next for more.");}renderTime();if(Math.floor(pos)%5===0)saveProgress()},1000)}else saveProgress()}
+$("#big-play").onclick=()=>setPlaying(true);
+$("#btn-play").onclick=()=>setPlaying(!playing);
+$("#btn-back").onclick=()=>{pos=Math.max(0,pos-10);renderTime();saveProgress()};
+$("#btn-fwd").onclick=()=>{pos=Math.min(totalSecs,pos+10);renderTime();saveProgress()};
+$("#seek").addEventListener("input",e=>{pos=+e.target.value;renderTime();saveProgress()});
+$("#sel-speed").onchange=e=>{speed=parseFloat(e.target.value);toast("Playback speed "+speed+"×")};
+$("#sel-subs").onchange=e=>toast(e.target.value==="Off"?"Subtitles off":"Subtitles: "+e.target.value);
+$("#sel-quality").onchange=e=>toast("Quality set to "+e.target.value);
+$("#btn-full").onclick=()=>{const p=$("#player");if(document.fullscreenElement)document.exitFullscreen();else if(p.requestFullscreen)p.requestFullscreen()};
+document.addEventListener("keydown",e=>{if(e.code==="Space"&&!/INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName)){e.preventDefault();setPlaying(!playing)}});
+window.addEventListener("beforeunload",saveProgress);
+renderTime();
+if(saved&&saved.pct>2)toast("Resuming where you left off — "+saved.left+" remaining");</script></body></html>
